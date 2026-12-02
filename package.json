@@ -1,0 +1,29 @@
+{
+  "name": "bell-cue-lab",
+  "description": "An opening bell and the loudness left after three windows.",
+  "version": "0.0.0-development",
+  "license": "MIT",
+  "main": "dist/node/main.js",
+  "dependencies": {
+    "dct": "0.1.0",
+    "fftjs": "0.0.4",
+    "tslib": "2.6.2"
+  },
+  "devDependencies": {
+    "@types/jest": "29.5.12",
+    "jest": "29.7.0",
+    "jest-environment-jsdom": "29.7.0",
+    "ts-jest": "29.1.2",
+    "typescript": "5.4.5"
+  },
+  "scripts": {
+    "test": "jest --forceExit"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "testPathIgnorePatterns": [
+      "__tests__/TestData.ts"
+    ]
+  }
+}
