@@ -1,0 +1,712 @@
+{
+  "generatedAt": "2026-12-03T05:02:00.933Z",
+  "task": "bell-cue-lab",
+  "summary": {
+    "totalChecks": 70,
+    "passedChecks": 70,
+    "failedChecks": 0
+  },
+  "canonical": {
+    "task": "bell-cue-lab",
+    "title": "开场铃 · 三窗特征台",
+    "bufferSize": 16,
+    "sampleRate": 8000,
+    "barkBands": 24,
+    "samples": [
+      0.2,
+      0.5,
+      0.8,
+      0.4,
+      -0.1,
+      -0.6,
+      -0.3,
+      0.1,
+      0.7,
+      0.2,
+      -0.4,
+      -0.8,
+      -0.2,
+      0.3,
+      0.6,
+      0
+    ],
+    "windowOrder": [
+      "rect",
+      "hanning",
+      "hamming"
+    ],
+    "windows": {
+      "rect": {
+        "id": "rect",
+        "name": "矩形窗",
+        "english": "Rectangular",
+        "color": "#f2c14e",
+        "energy": 3.3800001066923153,
+        "rms": 0.45961941502537695,
+        "spectralCentroid": 2.2441838828425382,
+        "spectralFlatness": 0.558333373844274,
+        "spectralSpread": 1.4476965018705688,
+        "spectralCrest": 2.0927798301828195,
+        "spectralRolloff": 4000,
+        "zcr": 4,
+        "loudnessTotal": 7.1996816992759705,
+        "loudnessSpecific": [
+          1.080461859703064,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1.1871541738510132,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1.2118393182754517,
+          0,
+          0,
+          0,
+          1.364802360534668,
+          0,
+          0,
+          0.9233822822570801,
+          0,
+          0.6802173852920532,
+          0.7518243193626404,
+          0
+        ],
+        "perceptualSpread": 0.6568060825962418,
+        "perceptualSharpness": 0.6362665000118585
+      },
+      "hanning": {
+        "id": "hanning",
+        "name": "汉宁窗",
+        "english": "Hanning",
+        "color": "#67e8f9",
+        "energy": 1.1312302176735969,
+        "rms": 0.26589826739676176,
+        "spectralCentroid": 3.0966622469418246,
+        "spectralFlatness": 0.5850756175021318,
+        "spectralSpread": 1.4793904992051063,
+        "spectralCrest": 2.181851642222762,
+        "spectralRolloff": 4000,
+        "zcr": 4,
+        "loudnessTotal": 6.00467836856842,
+        "loudnessSpecific": [
+          0.7253772616386414,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.6565704941749573,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1.1049504280090332,
+          0,
+          0,
+          0,
+          1.2116992473602295,
+          0,
+          0,
+          0.9956254959106445,
+          0,
+          0.6922504901885986,
+          0.6182049512863159,
+          0
+        ],
+        "perceptualSpread": 0.6371351631617188,
+        "perceptualSharpness": 0.6810752318837179
+      },
+      "hamming": {
+        "id": "hamming",
+        "name": "海明窗",
+        "english": "Hamming",
+        "color": "#c4b5fd",
+        "energy": 1.3338078754894056,
+        "rms": 0.2887265007201241,
+        "spectralCentroid": 2.9994941941154116,
+        "spectralFlatness": 0.5623851849701939,
+        "spectralSpread": 1.3953849165304093,
+        "spectralCrest": 2.2516631330696257,
+        "spectralRolloff": 4000,
+        "zcr": 4,
+        "loudnessTotal": 6.066860914230347,
+        "loudnessSpecific": [
+          0.6481108069419861,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.7962960004806519,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1.1223993301391602,
+          0,
+          0,
+          0,
+          1.243137001991272,
+          0,
+          0,
+          0.9755053520202637,
+          0,
+          0.6566817164421082,
+          0.6247307062149048,
+          0
+        ],
+        "perceptualSpread": 0.6321742592786688,
+        "perceptualSharpness": 0.6930913954810596
+      }
+    },
+    "sampleRateVariation": {
+      "fromSampleRate": 8000,
+      "toSampleRate": 44100,
+      "window": "hanning",
+      "unchanged": [
+        "energy",
+        "rms",
+        "spectralCentroid"
+      ],
+      "energy": 1.1312302176735969,
+      "rms": 0.26589826739676176,
+      "spectralCentroid": 3.0966622469418246,
+      "rolloffAt8000": 4000,
+      "rolloffAt44100": 22050
+    },
+    "ledger": {
+      "ordinaryFloat64SquareSum": 3.3800000000000003,
+      "float32InputSquareSum": 3.3800001066923153,
+      "libraryMinusOrdinaryFloat64Sum": 1.0669231498283693e-7,
+      "decimalLiteral3Point38MinusLibrary": -1.0669231542692614e-7,
+      "hanningRmsSquaredTimes16MinusEnergy": 2.220446049250313e-16,
+      "rectEnergyMinusHanningEnergy": 2.2487698890187184,
+      "hammingEnergyMinusHanningEnergy": 0.20257765781580872,
+      "rectLoudnessMinusHammingLoudness": 1.1328207850456238,
+      "hammingLoudnessMinusHanningLoudness": 0.06218254566192627,
+      "hanningCentroidMinusHammingCentroid": 0.09716805282641294,
+      "hammingCentroidMinusRectCentroid": 0.7553103112728734
+    }
+  },
+  "live": {
+    "rect": {
+      "energy": 3.3800001066923153,
+      "rms": 0.45961941502537695,
+      "spectralCentroid": 2.2441838828425382,
+      "spectralFlatness": 0.558333373844274,
+      "spectralSpread": 1.4476965018705688,
+      "spectralCrest": 2.0927798301828195,
+      "spectralRolloff": 4000,
+      "zcr": 4,
+      "loudnessTotal": 7.1996816992759705,
+      "loudnessSpecific": [
+        1.080461859703064,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1.1871541738510132,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1.2118393182754517,
+        0,
+        0,
+        0,
+        1.364802360534668,
+        0,
+        0,
+        0.9233822822570801,
+        0,
+        0.6802173852920532,
+        0.7518243193626404,
+        0
+      ],
+      "perceptualSpread": 0.6568060825962418,
+      "perceptualSharpness": 0.6362665000118585
+    },
+    "hanning": {
+      "energy": 1.1312302176735969,
+      "rms": 0.26589826739676176,
+      "spectralCentroid": 3.0966622469418246,
+      "spectralFlatness": 0.5850756175021318,
+      "spectralSpread": 1.4793904992051063,
+      "spectralCrest": 2.181851642222762,
+      "spectralRolloff": 4000,
+      "zcr": 4,
+      "loudnessTotal": 6.00467836856842,
+      "loudnessSpecific": [
+        0.7253772616386414,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.6565704941749573,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1.1049504280090332,
+        0,
+        0,
+        0,
+        1.2116992473602295,
+        0,
+        0,
+        0.9956254959106445,
+        0,
+        0.6922504901885986,
+        0.6182049512863159,
+        0
+      ],
+      "perceptualSpread": 0.6371351631617188,
+      "perceptualSharpness": 0.6810752318837179
+    },
+    "hamming": {
+      "energy": 1.3338078754894056,
+      "rms": 0.2887265007201241,
+      "spectralCentroid": 2.9994941941154116,
+      "spectralFlatness": 0.5623851849701939,
+      "spectralSpread": 1.3953849165304093,
+      "spectralCrest": 2.2516631330696257,
+      "spectralRolloff": 4000,
+      "zcr": 4,
+      "loudnessTotal": 6.066860914230347,
+      "loudnessSpecific": [
+        0.6481108069419861,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.7962960004806519,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1.1223993301391602,
+        0,
+        0,
+        0,
+        1.243137001991272,
+        0,
+        0,
+        0.9755053520202637,
+        0,
+        0.6566817164421082,
+        0.6247307062149048,
+        0
+      ],
+      "perceptualSpread": 0.6321742592786688,
+      "perceptualSharpness": 0.6930913954810596
+    },
+    "rate44100Hanning": {
+      "energy": 1.1312302176735969,
+      "rms": 0.26589826739676176,
+      "spectralCentroid": 3.0966622469418246,
+      "spectralFlatness": 0.5850756175021318,
+      "spectralSpread": 1.4793904992051063,
+      "spectralCrest": 2.181851642222762,
+      "spectralRolloff": 22050,
+      "zcr": 4,
+      "loudnessTotal": 6.00467836856842,
+      "loudnessSpecific": [
+        0.7253772616386414,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.6565704941749573,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1.1049504280090332,
+        0,
+        0,
+        0,
+        1.2116992473602295,
+        0,
+        0,
+        0.9956254959106445,
+        0,
+        0.6922504901885986,
+        0.6182049512863159,
+        0
+      ],
+      "perceptualSpread": 0.6371351631617188,
+      "perceptualSharpness": 0.6810752318837179
+    }
+  },
+  "ledgerCalculations": {
+    "ordinaryFloat64SquareSum": 3.3800000000000003,
+    "float32InputSquareSum": 3.3800001066923153
+  },
+  "checks": [
+    {
+      "name": "16 个采样的次序与题面完全一致",
+      "ok": true,
+      "detail": "length=16"
+    },
+    {
+      "name": "缓冲区长度为 16（2 的幂）",
+      "ok": true,
+      "detail": "16"
+    },
+    {
+      "name": "初始采样率为 8000",
+      "ok": true,
+      "detail": "8000"
+    },
+    {
+      "name": "响度 24 段",
+      "ok": true,
+      "detail": "24"
+    },
+    {
+      "name": "矩形窗 energy 精确等于题面值",
+      "ok": true,
+      "detail": "expected=3.3800001066923153 actual=3.3800001066923153"
+    },
+    {
+      "name": "矩形窗 rms 精确等于题面值",
+      "ok": true,
+      "detail": "expected=0.45961941502537695 actual=0.45961941502537695"
+    },
+    {
+      "name": "矩形窗 spectralCentroid 精确等于题面值",
+      "ok": true,
+      "detail": "expected=2.2441838828425382 actual=2.2441838828425382"
+    },
+    {
+      "name": "矩形窗 spectralFlatness 精确等于题面值",
+      "ok": true,
+      "detail": "expected=0.558333373844274 actual=0.558333373844274"
+    },
+    {
+      "name": "矩形窗 spectralSpread 精确等于题面值",
+      "ok": true,
+      "detail": "expected=1.4476965018705688 actual=1.4476965018705688"
+    },
+    {
+      "name": "矩形窗 spectralCrest 精确等于题面值",
+      "ok": true,
+      "detail": "expected=2.0927798301828195 actual=2.0927798301828195"
+    },
+    {
+      "name": "矩形窗 spectralRolloff 精确等于题面值",
+      "ok": true,
+      "detail": "expected=4000 actual=4000"
+    },
+    {
+      "name": "矩形窗 zcr 精确等于题面值",
+      "ok": true,
+      "detail": "expected=4 actual=4"
+    },
+    {
+      "name": "矩形窗 loudnessTotal 精确等于题面值",
+      "ok": true,
+      "detail": "expected=7.1996816992759705 actual=7.1996816992759705"
+    },
+    {
+      "name": "矩形窗 perceptualSpread 精确等于题面值",
+      "ok": true,
+      "detail": "expected=0.6568060825962418 actual=0.6568060825962418"
+    },
+    {
+      "name": "矩形窗 perceptualSharpness 精确等于题面值",
+      "ok": true,
+      "detail": "expected=0.6362665000118585 actual=0.6362665000118585"
+    },
+    {
+      "name": "矩形窗 24 段响度数组逐段精确一致",
+      "ok": true,
+      "detail": "1.080461859703064,0,0,0,0,0,1.1871541738510132,0,0,0,0,0,1.2118393182754517,0,0,0,1.364802360534668,0,0,0.9233822822570801,0,0.6802173852920532,0.7518243193626404,0"
+    },
+    {
+      "name": "矩形窗 过零次数为 4",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "矩形窗 8000 Hz 滚降为 Nyquist 4000",
+      "ok": true,
+      "detail": "4000"
+    },
+    {
+      "name": "矩形窗 响度首段与末段符合题面",
+      "ok": true,
+      "detail": "first=1.080461859703064, last=0"
+    },
+    {
+      "name": "汉宁窗 energy 精确等于题面值",
+      "ok": true,
+      "detail": "expected=1.1312302176735969 actual=1.1312302176735969"
+    },
+    {
+      "name": "汉宁窗 rms 精确等于题面值",
+      "ok": true,
+      "detail": "expected=0.26589826739676176 actual=0.26589826739676176"
+    },
+    {
+      "name": "汉宁窗 spectralCentroid 精确等于题面值",
+      "ok": true,
+      "detail": "expected=3.0966622469418246 actual=3.0966622469418246"
+    },
+    {
+      "name": "汉宁窗 spectralFlatness 精确等于题面值",
+      "ok": true,
+      "detail": "expected=0.5850756175021318 actual=0.5850756175021318"
+    },
+    {
+      "name": "汉宁窗 spectralSpread 精确等于题面值",
+      "ok": true,
+      "detail": "expected=1.4793904992051063 actual=1.4793904992051063"
+    },
+    {
+      "name": "汉宁窗 spectralCrest 精确等于题面值",
+      "ok": true,
+      "detail": "expected=2.181851642222762 actual=2.181851642222762"
+    },
+    {
+      "name": "汉宁窗 spectralRolloff 精确等于题面值",
+      "ok": true,
+      "detail": "expected=4000 actual=4000"
+    },
+    {
+      "name": "汉宁窗 zcr 精确等于题面值",
+      "ok": true,
+      "detail": "expected=4 actual=4"
+    },
+    {
+      "name": "汉宁窗 loudnessTotal 精确等于题面值",
+      "ok": true,
+      "detail": "expected=6.00467836856842 actual=6.00467836856842"
+    },
+    {
+      "name": "汉宁窗 perceptualSpread 精确等于题面值",
+      "ok": true,
+      "detail": "expected=0.6371351631617188 actual=0.6371351631617188"
+    },
+    {
+      "name": "汉宁窗 perceptualSharpness 精确等于题面值",
+      "ok": true,
+      "detail": "expected=0.6810752318837179 actual=0.6810752318837179"
+    },
+    {
+      "name": "汉宁窗 24 段响度数组逐段精确一致",
+      "ok": true,
+      "detail": "0.7253772616386414,0,0,0,0,0,0.6565704941749573,0,0,0,0,0,1.1049504280090332,0,0,0,1.2116992473602295,0,0,0.9956254959106445,0,0.6922504901885986,0.6182049512863159,0"
+    },
+    {
+      "name": "汉宁窗 过零次数为 4",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "汉宁窗 8000 Hz 滚降为 Nyquist 4000",
+      "ok": true,
+      "detail": "4000"
+    },
+    {
+      "name": "汉宁窗 响度首段与末段符合题面",
+      "ok": true,
+      "detail": "first=0.7253772616386414, last=0"
+    },
+    {
+      "name": "海明窗 energy 精确等于题面值",
+      "ok": true,
+      "detail": "expected=1.3338078754894056 actual=1.3338078754894056"
+    },
+    {
+      "name": "海明窗 rms 精确等于题面值",
+      "ok": true,
+      "detail": "expected=0.2887265007201241 actual=0.2887265007201241"
+    },
+    {
+      "name": "海明窗 spectralCentroid 精确等于题面值",
+      "ok": true,
+      "detail": "expected=2.9994941941154116 actual=2.9994941941154116"
+    },
+    {
+      "name": "海明窗 spectralFlatness 精确等于题面值",
+      "ok": true,
+      "detail": "expected=0.5623851849701939 actual=0.5623851849701939"
+    },
+    {
+      "name": "海明窗 spectralSpread 精确等于题面值",
+      "ok": true,
+      "detail": "expected=1.3953849165304093 actual=1.3953849165304093"
+    },
+    {
+      "name": "海明窗 spectralCrest 精确等于题面值",
+      "ok": true,
+      "detail": "expected=2.2516631330696257 actual=2.2516631330696257"
+    },
+    {
+      "name": "海明窗 spectralRolloff 精确等于题面值",
+      "ok": true,
+      "detail": "expected=4000 actual=4000"
+    },
+    {
+      "name": "海明窗 zcr 精确等于题面值",
+      "ok": true,
+      "detail": "expected=4 actual=4"
+    },
+    {
+      "name": "海明窗 loudnessTotal 精确等于题面值",
+      "ok": true,
+      "detail": "expected=6.066860914230347 actual=6.066860914230347"
+    },
+    {
+      "name": "海明窗 perceptualSpread 精确等于题面值",
+      "ok": true,
+      "detail": "expected=0.6321742592786688 actual=0.6321742592786688"
+    },
+    {
+      "name": "海明窗 perceptualSharpness 精确等于题面值",
+      "ok": true,
+      "detail": "expected=0.6930913954810596 actual=0.6930913954810596"
+    },
+    {
+      "name": "海明窗 24 段响度数组逐段精确一致",
+      "ok": true,
+      "detail": "0.6481108069419861,0,0,0,0,0,0.7962960004806519,0,0,0,0,0,1.1223993301391602,0,0,0,1.243137001991272,0,0,0.9755053520202637,0,0.6566817164421082,0.6247307062149048,0"
+    },
+    {
+      "name": "海明窗 过零次数为 4",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "海明窗 8000 Hz 滚降为 Nyquist 4000",
+      "ok": true,
+      "detail": "4000"
+    },
+    {
+      "name": "海明窗 响度首段与末段符合题面",
+      "ok": true,
+      "detail": "first=0.6481108069419861, last=0"
+    },
+    {
+      "name": "普通双精度逐元素平方再相加为 3.3800000000000003",
+      "ok": true,
+      "detail": "3.3800000000000003"
+    },
+    {
+      "name": "Float32 入样后的平方和等于库矩形窗能量",
+      "ok": true,
+      "detail": "float32Sum=3.3800001066923153, library=3.3800001066923153"
+    },
+    {
+      "name": "库矩形能量减普通双精度和为 1.0669231498283693e-7",
+      "ok": true,
+      "detail": "1.0669231498283693e-7"
+    },
+    {
+      "name": "十进制字面量 3.38 减库能量为 -1.0669231542692614e-7",
+      "ok": true,
+      "detail": "-1.0669231542692614e-7"
+    },
+    {
+      "name": "汉宁 RMS 平方乘 16 减能量为 2.220446049250313e-16",
+      "ok": true,
+      "detail": "2.220446049250313e-16"
+    },
+    {
+      "name": "矩形能量减汉宁能量为 2.2487698890187184",
+      "ok": true,
+      "detail": "2.2487698890187184"
+    },
+    {
+      "name": "海明能量减汉宁能量为 0.20257765781580872",
+      "ok": true,
+      "detail": "0.20257765781580872"
+    },
+    {
+      "name": "响度合计：矩形高于海明，差为 1.1328207850456238",
+      "ok": true,
+      "detail": "1.1328207850456238"
+    },
+    {
+      "name": "响度合计：海明高于汉宁，差为 0.06218254566192627",
+      "ok": true,
+      "detail": "0.06218254566192627"
+    },
+    {
+      "name": "质心：汉宁减海明为 0.09716805282641294",
+      "ok": true,
+      "detail": "0.09716805282641294"
+    },
+    {
+      "name": "质心：海明减矩形为 0.7553103112728734",
+      "ok": true,
+      "detail": "0.7553103112728734"
+    },
+    {
+      "name": "能量/RMS 排序为矩形 > 海明 > 汉宁",
+      "ok": true,
+      "detail": "energy 3.3800001066923153 > 1.3338078754894056 > 1.1312302176735969; rms 0.45961941502537695 > 0.2887265007201241 > 0.26589826739676176"
+    },
+    {
+      "name": "质心排序为汉宁 > 海明 > 矩形",
+      "ok": true,
+      "detail": "3.0966622469418246 > 2.9994941941154116 > 2.2441838828425382"
+    },
+    {
+      "name": "采样率改为 44100 后汉宁能量不变",
+      "ok": true,
+      "detail": "1.1312302176735969"
+    },
+    {
+      "name": "采样率改为 44100 后汉宁 RMS 不变",
+      "ok": true,
+      "detail": "0.26589826739676176"
+    },
+    {
+      "name": "采样率改为 44100 后汉宁质心不变",
+      "ok": true,
+      "detail": "3.0966622469418246"
+    },
+    {
+      "name": "采样率改为 44100 后滚降为 22050（Nyquist）",
+      "ok": true,
+      "detail": "22050"
+    },
+    {
+      "name": "舞台页存在并同时挂载两个优先格",
+      "ok": true,
+      "detail": "index.html found"
+    },
+    {
+      "name": "矩形窗能量格保留完整精度 3.3800001066923153，不收成 3.38",
+      "ok": true,
+      "detail": "3.3800001066923153"
+    },
+    {
+      "name": "汉宁窗质心格保留完整精度 3.0966622469418246",
+      "ok": true,
+      "detail": "3.0966622469418246"
+    },
+    {
+      "name": "页面加载共享台账与仓库内 Meyda 浏览器包",
+      "ok": true,
+      "detail": "bell-cue-lab.data.js + dist/web/meyda.js"
+    }
+  ]
+}

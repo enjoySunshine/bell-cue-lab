@@ -17,7 +17,9 @@
     "typescript": "5.4.5"
   },
   "scripts": {
-    "test": "jest --forceExit"
+    "test": "jest --forceExit",
+    "bell-cue:verify": "node verify/bell-cue.mjs",
+    "bell-cue:test": "jest __tests__/bellCueLab.ts --runInBand --forceExit"
   },
   "jest": {
     "preset": "ts-jest",

@@ -1,0 +1,1313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开场铃 · 三窗特征台 | Bell Cue Lab</title>
+  <meta name="description" content="16 个开场铃采样在矩形、汉宁、海明窗下的能量、质心、响度与频谱台账。">
+  <style>
+    :root {
+      --bg: #070b18;
+      --bg-soft: #0d1428;
+      --card: rgba(17, 26, 48, 0.78);
+      --card-solid: #111a30;
+      --line: rgba(148, 163, 184, 0.20);
+      --text: #eef2ff;
+      --muted: #9fb0d0;
+      --faint: #6f80a3;
+      --rect: #f2c14e;
+      --hanning: #67e8f9;
+      --hamming: #c4b5fd;
+      --good: #34d399;
+      --bad: #fb7185;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+              "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1100px 520px at 12% -8%, rgba(242, 193, 78, 0.16), transparent 62%),
+        radial-gradient(900px 520px at 92% -12%, rgba(103, 232, 249, 0.13), transparent 60%),
+        radial-gradient(900px 700px at 50% 118%, rgba(196, 181, 253, 0.12), transparent 62%),
+        linear-gradient(180deg, #080d1d 0%, var(--bg) 42%, #050814 100%);
+      line-height: 1.55;
+    }
+
+    a { color: var(--hanning); }
+
+    .page {
+      width: min(1320px, 100%);
+      margin: 0 auto;
+      padding: 22px clamp(14px, 2.4vw, 30px) 72px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 6px;
+      color: var(--rect);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      border-radius: 999px;
+      background: currentColor;
+      box-shadow: 0 0 14px currentColor;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 3.4vw, 42px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 14px;
+    }
+
+    .rate-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(8, 13, 29, 0.72);
+      backdrop-filter: blur(12px);
+    }
+
+    .rate-control .label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .rate-buttons { display: flex; gap: 4px; }
+
+    .rate-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 7px 13px;
+      color: var(--muted);
+      background: transparent;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 140ms ease, background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .rate-btn:hover { color: var(--text); background: rgba(148, 163, 184, 0.12); }
+
+    .rate-btn[aria-pressed="true"] {
+      color: #07101f;
+      background: linear-gradient(135deg, #a5f3fc, #67e8f9);
+      border-color: rgba(103, 232, 249, 0.7);
+      box-shadow: 0 8px 24px rgba(103, 232, 249, 0.22);
+    }
+
+    .rate-note {
+      width: 100%;
+      margin: 2px 4px 0;
+      color: var(--faint);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .hero-stage {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 18px 0;
+    }
+
+    .hero-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 188px;
+      padding: 22px clamp(18px, 2.2vw, 30px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.015)),
+        var(--card);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 340px;
+      height: 340px;
+      right: -130px;
+      top: -170px;
+      border-radius: 50%;
+      filter: blur(8px);
+      opacity: 0.22;
+      background: var(--accent);
+    }
+
+    .hero-card.rect { --accent: var(--rect); border-color: rgba(242, 193, 78, 0.34); }
+    .hero-card.hanning { --accent: var(--hanning); border-color: rgba(103, 232, 249, 0.34); }
+
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 16%, transparent),
+                  0 0 22px var(--accent);
+    }
+
+    .hero-label {
+      margin: 12px 0 4px;
+      color: var(--muted);
+      font-size: clamp(15px, 1.5vw, 18px);
+      font-weight: 700;
+    }
+
+    .hero-value {
+      margin: 0;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: clamp(21px, 2.75vw, 36px);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.035em;
+      overflow-wrap: anywhere;
+      text-shadow: 0 0 28px color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+
+    .hero-foot {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .hero-foot code, .mono {
+      font-family: var(--mono);
+      font-size: 0.92em;
+    }
+
+    .precision-badge {
+      flex: none;
+      padding: 4px 9px;
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+      border-radius: 999px;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .window-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 0 0 18px;
+    }
+
+    .window-card {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      min-width: 0;
+    }
+
+    .window-card[data-window="rect"] { --window-color: var(--rect); }
+    .window-card[data-window="hanning"] { --window-color: var(--hanning); }
+    .window-card[data-window="hamming"] { --window-color: var(--hamming); }
+
+    .window-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .window-swatch {
+      width: 28px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--window-color);
+      box-shadow: 0 0 14px color-mix(in srgb, var(--window-color) 55%, transparent);
+    }
+
+    .window-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 12px;
+      margin: 0;
+    }
+
+    .window-metrics div { min-width: 0; }
+
+    .window-metrics dt {
+      color: var(--faint);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .window-metrics dd {
+      margin: 1px 0 0;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      margin: 0 0 18px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(14px);
+      min-width: 0;
+    }
+
+    .card > h2 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+
+    .card > .card-note {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .chart-wrap {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 14px;
+      background: rgba(3, 7, 18, 0.42);
+      border: 1px solid rgba(148, 163, 184, 0.10);
+      padding: 8px;
+    }
+
+    .chart-wrap svg { display: block; width: 100%; height: auto; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin: 10px 2px 0;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+    .legend-line { width: 18px; height: 4px; border-radius: 999px; display: inline-block; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+    .table-scroll { overflow-x: auto; border-radius: 14px; border: 1px solid rgba(148, 163, 184, 0.12); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 480px;
+      background: rgba(3, 7, 18, 0.28);
+    }
+
+    th, td {
+      padding: 7px 7px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.10);
+      text-align: left;
+      vertical-align: top;
+      font-size: 12px;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background: #101a33;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      z-index: 1;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+
+    th.metric-label { min-width: 96px; width: 108px; color: var(--text); font-weight: 800; }
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 10.7px;
+      padding-left: 6px;
+      padding-right: 6px;
+      white-space: nowrap;
+      color: #dbe7ff;
+    }
+
+    th.col-rect { color: var(--rect); }
+    th.col-hanning { color: var(--hanning); }
+    th.col-hamming { color: var(--hamming); }
+
+    td.num.hero-relation { font-weight: 900; }
+
+    .section-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .section-title-row h2 { margin: 0; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .loud-row {
+      display: grid;
+      grid-template-columns: 86px minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+      margin: 12px 0;
+    }
+
+    .loud-name {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .bands {
+      display: grid;
+      grid-template-columns: repeat(24, minmax(0, 1fr));
+      gap: 3px;
+      align-items: end;
+      height: 58px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(3, 7, 18, 0.38);
+      border: 1px solid rgba(148, 163, 184, 0.10);
+    }
+
+    .band {
+      min-height: 3px;
+      border-radius: 3px 3px 1px 1px;
+      transition: transform 120ms ease, filter 120ms ease;
+      cursor: help;
+    }
+
+    .band:hover { transform: scaleY(1.08); filter: brightness(1.25); }
+
+    .band-ruler {
+      display: grid;
+      grid-template-columns: repeat(24, minmax(0, 1fr));
+      gap: 3px;
+      margin: 4px 4px 0 96px;
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: 9.5px;
+      text-align: center;
+    }
+
+    .loud-note {
+      margin: 10px 2px 0;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .ledger {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(3, 7, 18, 0.25);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(180px, 280px);
+      gap: 12px;
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.10);
+      align-items: baseline;
+    }
+
+    .ledger-row:last-child { border-bottom: 0; }
+
+    .ledger-row dt { color: var(--muted); font-size: 13px; }
+    .ledger-row dd {
+      margin: 0;
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .callout {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      background: rgba(16, 185, 129, 0.08);
+      color: #c8f7e4;
+      font-size: 13px;
+    }
+
+    .callout.warn {
+      border-color: rgba(242, 193, 78, 0.30);
+      background: rgba(242, 193, 78, 0.08);
+      color: #fdebb8;
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 7px;
+      max-height: 260px;
+      overflow: auto;
+    }
+
+    .check-list li {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr);
+      gap: 8px;
+      align-items: start;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(148, 163, 184, 0.07);
+      font-size: 12.5px;
+    }
+
+    .check-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .check-icon.pass { color: #052e22; background: var(--good); }
+    .check-icon.fail { color: #3b0712; background: var(--bad); }
+
+    .check-detail {
+      display: block;
+      margin-top: 2px;
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+
+    .status-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .status-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      border: 1px solid var(--line);
+    }
+
+    .status-pill.pass { color: #a7f3d0; border-color: rgba(52, 211, 153, 0.4); background: rgba(52, 211, 153, 0.10); }
+    .status-pill.fail { color: #fecdd3; border-color: rgba(251, 113, 133, 0.4); background: rgba(251, 113, 133, 0.10); }
+    .status-pill.muted { color: var(--muted); }
+
+    .commands {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .command {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(3, 7, 18, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: #c7d2fe;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .command .prompt { color: var(--good); user-select: none; }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--faint);
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .grid-two { grid-template-columns: minmax(0, 1fr); }
+      .window-strip { grid-template-columns: 1fr; }
+      .hero-stage { grid-template-columns: minmax(0, 1fr); }
+      .rate-note { text-align: left; }
+    }
+
+    @media (max-width: 560px) {
+      .page { padding-top: 14px; }
+      .hero-card { min-height: 0; padding: 18px; }
+      .ledger-row { grid-template-columns: 1fr; gap: 3px; }
+      .ledger-row dd { text-align: left; }
+      .loud-row { grid-template-columns: 1fr; }
+      .band-ruler { margin-left: 0; }
+      .rate-control { border-radius: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Bell Cue Lab · Audio Feature Reconciliation</p>
+        <h1>开场铃的三窗特征台</h1>
+        <p class="subtitle">
+          16 个采样依次为 0.2、0.5、0.8、0.4、−0.1、−0.6、−0.3、0.1、0.7、0.2、−0.4、−0.8、−0.2、0.3、0.6、0。
+          初始采样率 8000 Hz；矩形窗、汉宁窗、海明窗的结果由仓库内 Meyda 浏览器包实时复算，并与题面留档值逐项核对。
+        </p>
+      </div>
+
+      <section class="rate-control" aria-label="采样率切换">
+        <span class="label">采样率</span>
+        <div class="rate-buttons" role="group" aria-label="选择采样率">
+          <button class="rate-btn" type="button" data-rate="8000" aria-pressed="true">8000</button>
+          <button class="rate-btn" type="button" data-rate="44100" aria-pressed="false">44100</button>
+        </div>
+        <p class="rate-note" id="rate-note" aria-live="polite">8000 Hz：三窗滚降均为 4000 Hz（Nyquist）。</p>
+      </section>
+    </header>
+
+    <section class="hero-stage" aria-label="台上必须同时可见的两个关键格">
+      <article class="hero-card rect" aria-labelledby="rect-energy-label">
+        <div class="hero-kicker"><span class="hero-dot"></span>Rectangular Window · 矩形窗</div>
+        <h2 class="hero-label" id="rect-energy-label">矩形窗能量 Energy（完整双精度留档）</h2>
+        <p class="hero-value" id="rect-energy-value">3.3800001066923153</p>
+        <div class="hero-foot">
+          <span>库先把普通数组转成 <code>Float32Array</code>，再做平方累加；不是把这一格收成 3.38。</span>
+          <span class="precision-badge">FULL PRECISION</span>
+        </div>
+      </article>
+
+      <article class="hero-card hanning" aria-labelledby="hanning-centroid-label">
+        <div class="hero-kicker"><span class="hero-dot"></span>Hanning Window · 汉宁窗</div>
+        <h2 class="hero-label" id="hanning-centroid-label">汉宁窗频谱质心 Spectral Centroid</h2>
+        <p class="hero-value" id="hanning-centroid-value">3.0966622469418246</p>
+        <div class="hero-foot">
+          <span>库的质心是 FFT 幅度按 bin 加权的位置；8000 → 44100 Hz 时这一格不变。</span>
+          <span class="precision-badge">FULL PRECISION</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="window-strip" aria-label="三窗关键指标">
+      <article class="window-card" data-window="rect">
+        <h2 class="window-title"><span class="window-swatch"></span>矩形窗</h2>
+        <dl class="window-metrics">
+          <div><dt>能量</dt><dd id="strip-rect-energy">3.3800001066923153</dd></div>
+          <div><dt>RMS</dt><dd id="strip-rect-rms">0.45961941502537695</dd></div>
+          <div><dt>质心</dt><dd id="strip-rect-centroid">2.2441838828425382</dd></div>
+          <div><dt>响度合计</dt><dd id="strip-rect-loudness">7.1996816992759705</dd></div>
+        </dl>
+      </article>
+
+      <article class="window-card" data-window="hanning">
+        <h2 class="window-title"><span class="window-swatch"></span>汉宁窗</h2>
+        <dl class="window-metrics">
+          <div><dt>能量</dt><dd id="strip-hanning-energy">1.1312302176735969</dd></div>
+          <div><dt>RMS</dt><dd id="strip-hanning-rms">0.26589826739676176</dd></div>
+          <div><dt>质心</dt><dd id="strip-hanning-centroid">3.0966622469418246</dd></div>
+          <div><dt>响度合计</dt><dd id="strip-hanning-loudness">6.00467836856842</dd></div>
+        </dl>
+      </article>
+
+      <article class="window-card" data-window="hamming">
+        <h2 class="window-title"><span class="window-swatch"></span>海明窗</h2>
+        <dl class="window-metrics">
+          <div><dt>能量</dt><dd id="strip-hamming-energy">1.3338078754894056</dd></div>
+          <div><dt>RMS</dt><dd id="strip-hamming-rms">0.2887265007201241</dd></div>
+          <div><dt>质心</dt><dd id="strip-hamming-centroid">2.9994941941154116</dd></div>
+          <div><dt>响度合计</dt><dd id="strip-hamming-loudness">6.066860914230347</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <div class="grid-two">
+      <section>
+        <article class="card">
+          <div class="section-title-row">
+            <h2>16 个采样与四次过零</h2>
+            <span class="pill">ZCR = 4 / 三窗相同</span>
+          </div>
+          <p class="card-note">
+            编号按采样顺序 1–16。绿色编号标出四个符号交界：第 4→5、7→8、10→11、13→14 个采样之间；末尾的 0 不额外制造一次计数。
+          </p>
+          <div class="chart-wrap" id="waveform-chart" aria-label="16 个采样的波形与过零标记"></div>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-dot" style="background:#fbbf24"></span>正采样</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#fb7185"></span>负采样</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#94a3b8"></span>零采样</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#34d399"></span>过零交界</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-title-row">
+            <h2>三种窗函数包络</h2>
+            <span class="pill">N = 16</span>
+          </div>
+          <p class="card-note">
+            矩形窗恒为 1；汉宁窗端点为 0；海明窗端点约为 0.08。三条曲线均按库内同一公式绘制。
+          </p>
+          <div class="chart-wrap" id="window-chart" aria-label="矩形、汉宁、海明窗函数曲线"></div>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-line" style="background:var(--rect)"></span>矩形 1</span>
+            <span class="legend-item"><span class="legend-line" style="background:var(--hanning)"></span>汉宁 0.5 − 0.5 cos(2πi/15)</span>
+            <span class="legend-item"><span class="legend-line" style="background:var(--hamming)"></span>海明 0.54 − 0.46 cos(2π(i/16 − 1))</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-title-row">
+            <h2>前 8 个 FFT 幅度 bin</h2>
+            <span class="pill">库 ampSpectrum 长度 = 8</span>
+          </div>
+          <p class="card-note">
+            柱体来自页面内 Meyda 实算的幅度谱；横轴是 bin 编号 0–7，也是质心与谱展宽使用的坐标。滚降格另按 Meyda 的 Nyquist 映射返回 Hz。
+          </p>
+          <div class="chart-wrap" id="spectrum-chart" aria-label="三种窗的前八个 FFT 幅度 bin"></div>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-dot" style="background:var(--rect)"></span>矩形</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--hanning)"></span>汉宁</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--hamming)"></span>海明</span>
+          </div>
+        </article>
+      </section>
+
+      <aside>
+        <article class="card">
+          <div class="section-title-row">
+            <h2>三窗完整特征台账</h2>
+            <span class="pill">8000 Hz</span>
+          </div>
+          <p class="card-note">所有数值直接使用 <code>String(number)</code>，不做 toFixed、四舍五入或千分位裁剪。窄屏可横向滚动。</p>
+          <div class="table-scroll">
+            <table aria-label="三种窗的完整音频特征">
+              <thead>
+                <tr>
+                  <th class="metric-label">指标</th>
+                  <th class="num col-rect">矩形</th>
+                  <th class="num col-hanning">汉宁</th>
+                  <th class="num col-hamming">海明</th>
+                </tr>
+              </thead>
+              <tbody id="metric-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-title-row">
+            <h2>24 段 Bark 响度</h2>
+            <span class="pill">specific loudness</span>
+          </div>
+          <p class="card-note">
+            颜色越亮表示该 Bark 段响度越高；悬停每一格可查看段号与完整值。汉宁第一段为
+            <code>0.7253772616386414</code>，第 24 段为 <code>0</code>。
+          </p>
+          <div id="loudness-chart"></div>
+          <div class="band-ruler" aria-hidden="true">
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+            <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+            <span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
+            <span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span>
+          </div>
+          <p class="loud-note" id="rate-check">
+            采样率切换只影响滚降映射；切到 44100 后，汉宁能量、RMS 与质心仍分别是
+            1.1312302176735969、0.26589826739676176、3.0966622469418246。
+          </p>
+        </article>
+
+        <article class="card">
+          <h2>能量对不上的数值账</h2>
+          <p class="card-note">方向和精度差都按 JavaScript 双精度运算留档。</p>
+          <dl class="ledger" id="ledger-list"></dl>
+          <div class="callout warn">
+            结论：矩形窗的 3.3800001066923153 不是算错，也不应在台上收写成 3.38。
+            差异来自 <code>Float32Array.from(采样)</code> 的单精度入样；普通双精度字面量平方和则是
+            <code>3.3800000000000003</code>。
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-title-row">
+            <h2>浏览器实时复核</h2>
+            <span class="pill" id="browser-status-pill">RUNNING</span>
+          </div>
+          <div class="status-summary">
+            <span class="status-pill pass" id="browser-pass">0 PASS</span>
+            <span class="status-pill fail" id="browser-fail" style="display:none">0 FAIL</span>
+            <span class="status-pill muted" id="browser-source">Meyda web bundle</span>
+          </div>
+          <ul class="check-list" id="browser-checks"></ul>
+          <div class="commands">
+            <div class="command"><span class="prompt">$</span><span>node verify/bell-cue.mjs</span></div>
+            <div class="command"><span class="prompt">$</span><span>npm test</span></div>
+            <div class="command"><span class="prompt">$</span><span>python3 -m http.server 8000 # 打开 /index.html</span></div>
+          </div>
+        </article>
+      </aside>
+    </div>
+
+    <footer>
+      <span>bell-cue-lab · 基于仓库内 Meyda 与 16 个开场铃采样生成</span>
+      <span>关键格：矩形能量 <code>3.3800001066923153</code> ｜ 汉宁质心 <code>3.0966622469418246</code></span>
+    </footer>
+  </main>
+
+  <script src="./bell-cue-lab.data.js"></script>
+  <script src="./dist/web/meyda.js"></script>
+  <script>
+  (() => {
+    "use strict";
+
+    const DATA = window.BELL_CUE_LAB_DATA;
+    const M = window.Meyda;
+    const COLORS = {
+      rect: DATA.windows.rect.color,
+      hanning: DATA.windows.hanning.color,
+      hamming: DATA.windows.hamming.color
+    };
+    const WINDOW_IDS = DATA.windowOrder;
+
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+    const exact = (value) => String(value);
+
+    function setText(id, value) {
+      const node = document.getElementById(id);
+      if (node) node.textContent = exact(value);
+    }
+
+    function svgEl(name, attrs = {}, children = []) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+      for (const [key, value] of Object.entries(attrs)) {
+        node.setAttribute(key, value);
+      }
+      for (const child of children) node.appendChild(child);
+      return node;
+    }
+
+    function svgText(x, y, content, attrs = {}) {
+      const node = svgEl("text", {
+        x, y,
+        fill: "#9fb0d0",
+        "font-family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "font-size": 11,
+        ...attrs
+      });
+      node.textContent = content;
+      return node;
+    }
+
+    function renderMetricTable() {
+      const rows = [
+        ["energy", "能量 Energy"],
+        ["rms", "均方根 RMS"],
+        ["spectralCentroid", "频谱质心 Centroid（bin）"],
+        ["spectralFlatness", "频谱平坦度 Flatness"],
+        ["spectralSpread", "谱展宽 Spread（bin）"],
+        ["spectralCrest", "谱峰比 Crest"],
+        ["spectralRolloff", "谱滚降 Rolloff（Hz）"],
+        ["zcr", "过零次数 ZCR"],
+        ["loudnessTotal", "响度合计 Loudness"],
+        ["perceptualSpread", "感知展宽 Spread"],
+        ["perceptualSharpness", "感知锐度 Sharpness"]
+      ];
+
+      $("#metric-body").innerHTML = rows.map(([key, label]) => {
+        const cells = WINDOW_IDS.map((id) => {
+          const value = DATA.windows[id][key];
+          return `<td class="num col-${id}" data-metric="${key}" data-window="${id}">${exact(value)}</td>`;
+        }).join("");
+        return `<tr><th class="metric-label" scope="row">${label}</th>${cells}</tr>`;
+      }).join("");
+    }
+
+    function renderLoudness() {
+      const root = $("#loudness-chart");
+      const maxValue = Math.max(...WINDOW_IDS.flatMap((id) => DATA.windows[id].loudnessSpecific));
+      root.innerHTML = WINDOW_IDS.map((id) => {
+        const windowData = DATA.windows[id];
+        const bands = windowData.loudnessSpecific.map((value, index) => {
+          const opacity = value === 0 ? 0.10 : 0.22 + 0.78 * (value / maxValue);
+          const title = `${windowData.name} · Bark 第 ${index + 1} 段 · ${exact(value)}`;
+          return `<div class="band" role="img" aria-label="${title}" title="${title}"
+            style="background:${COLORS[id]};opacity:${opacity.toFixed(3)};height:${value === 0 ? "3px" : `${Math.max(8, 10 + 46 * value / maxValue)}px`}"></div>`;
+        }).join("");
+        return `
+          <div class="loud-row">
+            <div class="loud-name"><span class="legend-dot" style="background:${COLORS[id]}"></span>${windowData.name}</div>
+            <div class="bands">${bands}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderLedger() {
+      const entries = [
+        ["ordinaryFloat64SquareSum", "16 个普通双精度字面量逐元素平方再相加"],
+        ["float32InputSquareSum", "Float32 入样后的平方和（= 库矩形能量）"],
+        ["libraryMinusOrdinaryFloat64Sum", "库矩形能量 − 普通双精度和"],
+        ["decimalLiteral3Point38MinusLibrary", "十进制字面量 3.38 − 库矩形能量"],
+        ["hanningRmsSquaredTimes16MinusEnergy", "汉宁 RMS² × 16 − 汉宁能量"],
+        ["rectEnergyMinusHanningEnergy", "矩形能量 − 汉宁能量"],
+        ["hammingEnergyMinusHanningEnergy", "海明能量 − 汉宁能量"],
+        ["rectLoudnessMinusHammingLoudness", "矩形响度合计 − 海明响度合计"],
+        ["hammingLoudnessMinusHanningLoudness", "海明响度合计 − 汉宁响度合计"],
+        ["hanningCentroidMinusHammingCentroid", "汉宁质心 − 海明质心"],
+        ["hammingCentroidMinusRectCentroid", "海明质心 − 矩形质心"]
+      ];
+      $("#ledger-list").innerHTML = entries.map(([key, label]) => `
+        <div class="ledger-row">
+          <dt>${label}</dt>
+          <dd>${exact(DATA.ledger[key])}</dd>
+        </div>`).join("");
+    }
+
+    function crossingBoundaries(samples) {
+      const crossings = [];
+      for (let i = 1; i < samples.length; i += 1) {
+        const previous = samples[i - 1];
+        const current = samples[i];
+        const crossed = (previous >= 0 && current < 0) || (previous < 0 && current >= 0);
+        if (crossed) crossings.push({ before: i - 1, after: i, number: crossings.length + 1 });
+      }
+      return crossings;
+    }
+
+    function renderWaveform() {
+      const container = $("#waveform-chart");
+      const W = 760;
+      const H = 292;
+      const padL = 48;
+      const padR = 18;
+      const padT = 28;
+      const padB = 44;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const x = (i) => padL + (i * plotW) / (DATA.samples.length - 1);
+      const y = (value) => padT + plotH / 2 - value * (plotH / 2 / 0.95);
+      const zeroY = y(0);
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "开场铃采样波形" });
+
+      const defs = svgEl("defs");
+      const glow = svgEl("filter", { id: "wave-glow", x: "-30%", y: "-30%", width: "160%", height: "160%" });
+      glow.appendChild(svgEl("feGaussianBlur", { stdDeviation: "2.4", result: "blur" }));
+      const merge = svgEl("feMerge");
+      merge.appendChild(svgEl("feMergeNode", { in: "blur" }));
+      merge.appendChild(svgEl("feMergeNode", { in: "SourceGraphic" }));
+      glow.appendChild(merge);
+      defs.appendChild(glow);
+      svg.appendChild(defs);
+
+      for (const value of [-0.8, -0.4, 0, 0.4, 0.8]) {
+        const yy = y(value);
+        svg.appendChild(svgEl("line", {
+          x1: padL, x2: W - padR, y1: yy, y2: yy,
+          stroke: value === 0 ? "rgba(226,232,240,.34)" : "rgba(148,163,184,.13)",
+          "stroke-width": value === 0 ? 1.4 : 1,
+          "stroke-dasharray": value === 0 ? "none" : "4 6"
+        }));
+        svg.appendChild(svgText(padL - 9, yy + 4, value.toFixed(1), { "text-anchor": "end", fill: value === 0 ? "#cbd5e1" : "#6f80a3" }));
+      }
+
+      const crossings = crossingBoundaries(DATA.samples);
+      for (const crossing of crossings) {
+        const cx = (x(crossing.before) + x(crossing.after)) / 2;
+        svg.appendChild(svgEl("line", {
+          x1: cx, x2: cx, y1: padT - 4, y2: padT + plotH + 4,
+          stroke: "rgba(52,211,153,.20)", "stroke-width": 1.2, "stroke-dasharray": "5 7"
+        }));
+      }
+
+      DATA.samples.forEach((value, i) => {
+        const color = value > 0 ? "#fbbf24" : value < 0 ? "#fb7185" : "#94a3b8";
+        svg.appendChild(svgEl("line", {
+          x1: x(i), x2: x(i), y1: zeroY, y2: y(value),
+          stroke: color, "stroke-width": 5, "stroke-linecap": "round", opacity: 0.24
+        }));
+      });
+
+      const path = DATA.samples.map((value, i) => `${i === 0 ? "M" : "L"}${x(i).toFixed(2)},${y(value).toFixed(2)}`).join(" ");
+      svg.appendChild(svgEl("path", {
+        d: path, fill: "none", stroke: "#ffe08a", "stroke-width": 2.6,
+        "stroke-linejoin": "round", "stroke-linecap": "round", filter: "url(#wave-glow)"
+      }));
+
+      DATA.samples.forEach((value, i) => {
+        const color = value > 0 ? "#fbbf24" : value < 0 ? "#fb7185" : "#94a3b8";
+        svg.appendChild(svgEl("circle", { cx: x(i), cy: y(value), r: 4.6, fill: "#0b1020", stroke: color, "stroke-width": 2.2 }));
+        svg.appendChild(svgText(x(i), H - 18, String(i + 1), { "text-anchor": "middle", fill: "#9fb0d0", "font-size": 10.5 }));
+      });
+
+      for (const crossing of crossings) {
+        const cx = (x(crossing.before) + x(crossing.after)) / 2;
+        svg.appendChild(svgEl("circle", { cx, cy: zeroY, r: 13, fill: "#06281d", stroke: "#34d399", "stroke-width": 2 }));
+        svg.appendChild(svgText(cx, zeroY + 4, String(crossing.number), {
+          "text-anchor": "middle", fill: "#a7f3d0", "font-size": 12, "font-weight": 800
+        }));
+      }
+
+      svg.appendChild(svgText(padL, 16, "振幅", { fill: "#c7d2fe", "font-size": 12, "font-weight": 700 }));
+      svg.appendChild(svgText(W - padR, 16, "采样序号 1–16", { "text-anchor": "end", fill: "#c7d2fe", "font-size": 12, "font-weight": 700 }));
+      container.appendChild(svg);
+    }
+
+    function windowCoefficient(id, size = DATA.samples.length) {
+      const values = [];
+      for (let i = 0; i < size; i += 1) {
+        if (id === "rect") values.push(1);
+        else if (id === "hanning") values.push(0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (size - 1)));
+        else values.push(0.54 - 0.46 * Math.cos(2 * Math.PI * (i / size - 1)));
+      }
+      return values;
+    }
+
+    function renderWindowChart() {
+      const container = $("#window-chart");
+      const W = 760;
+      const H = 236;
+      const padL = 42;
+      const padR = 16;
+      const padT = 22;
+      const padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const x = (i) => padL + (i * plotW) / 15;
+      const y = (value) => padT + plotH * (1 - value);
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "窗函数包络" });
+
+      [0, 0.25, 0.5, 0.75, 1].forEach((value) => {
+        svg.appendChild(svgEl("line", {
+          x1: padL, x2: W - padR, y1: y(value), y2: y(value),
+          stroke: value === 0 || value === 1 ? "rgba(226,232,240,.26)" : "rgba(148,163,184,.12)",
+          "stroke-width": 1, "stroke-dasharray": value === 0 || value === 1 ? "none" : "4 6"
+        }));
+        svg.appendChild(svgText(padL - 8, y(value) + 4, value.toFixed(2), { "text-anchor": "end", "font-size": 10 }));
+      });
+
+      WINDOW_IDS.forEach((id) => {
+        const values = windowCoefficient(id);
+        const d = values.map((value, i) => `${i === 0 ? "M" : "L"}${x(i).toFixed(2)},${y(value).toFixed(2)}`).join(" ");
+        svg.appendChild(svgEl("path", {
+          d, fill: "none", stroke: COLORS[id], "stroke-width": id === "rect" ? 3.2 : 2.8,
+          "stroke-linecap": "round", "stroke-linejoin": "round", opacity: 0.95
+        }));
+        values.forEach((value, i) => {
+          svg.appendChild(svgEl("circle", { cx: x(i), cy: y(value), r: 3.2, fill: "#0b1020", stroke: COLORS[id], "stroke-width": 1.7 }));
+        });
+      });
+
+      DATA.samples.forEach((_, i) => {
+        if (i % 2 === 0 || i === 15) {
+          svg.appendChild(svgText(x(i), H - 12, String(i + 1), { "text-anchor": "middle", "font-size": 10 }));
+        }
+      });
+      container.appendChild(svg);
+    }
+
+    function extractLiveForWindow(id, rate = DATA.sampleRate) {
+      if (!M) return null;
+      M.bufferSize = DATA.bufferSize;
+      M.sampleRate = rate;
+      M.windowingFunction = id;
+      return M.extract(["amplitudeSpectrum", "buffer", ...["energy", "rms", "spectralCentroid", "spectralFlatness", "spectralSpread", "spectralCrest", "spectralRolloff", "zcr", "loudness", "perceptualSpread", "perceptualSharpness"]], DATA.samples);
+    }
+
+    function renderSpectrumChart() {
+      const container = $("#spectrum-chart");
+      const W = 760;
+      const H = 260;
+      const padL = 46;
+      const padR = 16;
+      const padT = 24;
+      const padB = 42;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const binCount = 8;
+      const liveSpectra = {};
+      let maxValue = 0;
+
+      for (const id of WINDOW_IDS) {
+        const features = extractLiveForWindow(id);
+        liveSpectra[id] = features ? Array.from(features.amplitudeSpectrum) : windowCoefficient(id).slice(0, 8).map((v) => v * 2);
+        maxValue = Math.max(maxValue, ...liveSpectra[id]);
+      }
+      maxValue *= 1.12;
+
+      const xBin = (bin) => padL + (bin * plotW) / binCount;
+      const y = (value) => padT + plotH * (1 - value / maxValue);
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "FFT 幅度谱分组柱状图" });
+
+      const gridValues = [0, maxValue / 4, maxValue / 2, (maxValue * 3) / 4, maxValue];
+      gridValues.forEach((value) => {
+        svg.appendChild(svgEl("line", {
+          x1: padL, x2: W - padR, y1: y(value), y2: y(value),
+          stroke: "rgba(148,163,184,.12)", "stroke-width": 1
+        }));
+        svg.appendChild(svgText(padL - 8, y(value) + 4, value.toFixed(1), { "text-anchor": "end", "font-size": 10 }));
+      });
+
+      const groupWidth = plotW / binCount;
+      const barWidth = groupWidth * 0.22;
+      for (let bin = 0; bin < binCount; bin += 1) {
+        WINDOW_IDS.forEach((id, windowIndex) => {
+          const value = liveSpectra[id][bin];
+          const cx = xBin(bin) + groupWidth * 0.5 + (windowIndex - 1) * barWidth * 1.08;
+          const barX = cx - barWidth / 2;
+          const barY = y(value);
+          svg.appendChild(svgEl("rect", {
+            x: barX, y: barY, width: barWidth, height: Math.max(1, y(0) - barY),
+            rx: 2.5, fill: COLORS[id], opacity: 0.86
+          }));
+          const title = svgEl("title");
+          title.textContent = `${DATA.windows[id].name} bin ${bin}: ${exact(value)}`;
+          svg.lastChild.appendChild(title);
+        });
+        svg.appendChild(svgText(xBin(bin) + groupWidth / 2, H - 18, String(bin), { "text-anchor": "middle", "font-size": 11, fill: "#c7d2fe", "font-weight": 700 }));
+      }
+      svg.appendChild(svgText(padL, 14, "幅度", { "font-size": 12, "font-weight": 700, fill: "#c7d2fe" }));
+      svg.appendChild(svgText(W - padR, 14, "FFT bin 0–7", { "text-anchor": "end", "font-size": 12, "font-weight": 700, fill: "#c7d2fe" }));
+      container.appendChild(svg);
+    }
+
+    function runBrowserChecks() {
+      const list = $("#browser-checks");
+      const passPill = $("#browser-pass");
+      const failPill = $("#browser-fail");
+      const statusPill = $("#browser-status-pill");
+      const sourcePill = $("#browser-source");
+
+      if (!M) {
+        statusPill.textContent = "ARCHIVE VALUES";
+        statusPill.className = "status-pill muted";
+        passPill.textContent = "DATA LOADED";
+        failPill.style.display = "none";
+        sourcePill.textContent = "Meyda bundle unavailable";
+        list.innerHTML = `<li><span class="check-icon pass">!</span><span>共享留档数据已渲染；请运行 node verify/bell-cue.mjs 复核仓库包。<span class="check-detail">bell-cue-lab.data.js</span></span></li>`;
+        return;
+      }
+
+      sourcePill.textContent = "Meyda web bundle · live";
+      const checks = [];
+      const scalarKeys = ["energy", "rms", "spectralCentroid", "spectralFlatness", "spectralSpread", "spectralCrest", "spectralRolloff", "zcr", "loudnessTotal", "perceptualSpread", "perceptualSharpness"];
+
+      for (const id of WINDOW_IDS) {
+        const features = extractLiveForWindow(id);
+        const actual = {
+          energy: features.energy,
+          rms: features.rms,
+          spectralCentroid: features.spectralCentroid,
+          spectralFlatness: features.spectralFlatness,
+          spectralSpread: features.spectralSpread,
+          spectralCrest: features.spectralCrest,
+          spectralRolloff: features.spectralRolloff,
+          zcr: features.zcr,
+          loudnessTotal: features.loudness.total,
+          perceptualSpread: features.perceptualSpread,
+          perceptualSharpness: features.perceptualSharpness
+        };
+
+        for (const key of scalarKeys) {
+          checks.push({
+            name: `${DATA.windows[id].name} · ${key}`,
+            ok: Object.is(actual[key], DATA.windows[id][key]),
+            detail: `live=${exact(actual[key])} | archive=${exact(DATA.windows[id][key])}`
+          });
+        }
+
+        const specific = Array.from(features.loudness.specific);
+        checks.push({
+          name: `${DATA.windows[id].name} · 24 段响度`,
+          ok: specific.length === 24 && specific.every((value, i) => Object.is(value, DATA.windows[id].loudnessSpecific[i])),
+          detail: `first=${exact(specific[0])}, last=${exact(specific[23])}`
+        });
+      }
+
+      const failed = checks.filter((check) => !check.ok);
+      passPill.textContent = `${checks.length - failed.length} PASS`;
+      if (failed.length) {
+        failPill.style.display = "inline-flex";
+        failPill.textContent = `${failed.length} FAIL`;
+        statusPill.textContent = "CHECK FAILED";
+        statusPill.className = "status-pill fail";
+      } else {
+        failPill.style.display = "none";
+        statusPill.textContent = "ALL MATCH";
+        statusPill.className = "status-pill pass";
+      }
+
+      list.innerHTML = checks.map((check) => `
+        <li>
+          <span class="check-icon ${check.ok ? "pass" : "fail"}">${check.ok ? "✓" : "×"}</span>
+          <span>${check.name}<span class="check-detail">${check.detail}</span></span>
+        </li>`).join("");
+    }
+
+    function setSampleRate(rate) {
+      const note = $("#rate-note");
+      $$(".rate-btn").forEach((button) => {
+        button.setAttribute("aria-pressed", String(Number(button.dataset.rate) === rate));
+      });
+
+      if (!M) {
+        note.textContent = `采样率 ${rate}：页面使用留档滚降 ${rate === 44100 ? 22050 : 4000} Hz。`;
+        return;
+      }
+
+      M.sampleRate = rate;
+      for (const id of WINDOW_IDS) {
+        M.windowingFunction = id;
+        const rolloff = M.extract("spectralRolloff", DATA.samples);
+        $$(`[data-metric="spectralRolloff"][data-window="${id}"]`).forEach((cell) => {
+          cell.textContent = exact(rolloff);
+        });
+        setText(`strip-${id}-rolloff`, rolloff);
+      }
+
+      if (rate === 44100) {
+        M.windowingFunction = "hanning";
+        const h = M.extract(["energy", "rms", "spectralCentroid", "spectralRolloff"], DATA.samples);
+        note.textContent = `44100 Hz：三窗滚降均为 ${h.spectralRolloff}；汉宁能量 ${exact(h.energy)}、RMS ${exact(h.rms)}、质心 ${exact(h.spectralCentroid)} 均不变。`;
+        $("#rate-check").textContent =
+          `当前 44100 Hz 实时复算：汉宁能量 ${exact(h.energy)}、RMS ${exact(h.rms)}、质心 ${exact(h.spectralCentroid)}，滚降 ${exact(h.spectralRolloff)}。`;
+      } else {
+        note.textContent = "8000 Hz：三窗滚降均为 4000 Hz（Nyquist）。";
+        $("#rate-check").textContent =
+          "采样率切换只影响滚降映射；切到 44100 后，汉宁能量、RMS 与质心仍分别是 1.1312302176735969、0.26589826739676176、3.0966622469418246。";
+      }
+    }
+
+    function init() {
+      renderMetricTable();
+      renderLoudness();
+      renderLedger();
+      renderWaveform();
+      renderWindowChart();
+      renderSpectrumChart();
+      runBrowserChecks();
+
+      $$(".rate-btn").forEach((button) => {
+        button.addEventListener("click", () => setSampleRate(Number(button.dataset.rate)));
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init, { once: true });
+    } else {
+      init();
+    }
+  })();
+  </script>
+</body>
+</html>
